@@ -80,3 +80,11 @@ POST /inbox/notion  (header: X-Admin-PIN, forwards to NOTION_WEBHOOK_URL)
 app.listen(PORT, ()=>{
   console.log(`${PROJECT_NAME} listening on :${PORT}`);
 });
+app.get("/test", (req, res) => {
+  res.json({
+    ok: true,
+    service: "CEOIA Bridge",
+    test: "notion-sync",
+    time: new Date().toISOString(),
+  });
+});
